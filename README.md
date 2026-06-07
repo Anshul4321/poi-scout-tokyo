@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# POI Scout Tokyo
 
-## Getting Started
+An interactive POI search app built with Next.js and Mapbox GL JS. Search for restaurants, landmarks, and neighborhoods in Tokyo — results appear as markers on a live map.
 
-First, run the development server:
+## What it does
+
+- Type any place or category (e.g. "ramen Shinjuku", "convenience store Shibuya")
+- Results appear in a sidebar list and as orange markers on the map
+- Click a result to fly the map to that location and open its popup
+- Default view is centered on Tokyo
+
+## Mapbox APIs used
+
+- **Mapbox GL JS** — interactive map rendering with `dark-v11` style
+- **Mapbox Geocoding API v6** — POI and place search with Tokyo proximity bias, called server-side via a Next.js API route to protect the token
+
+## Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS v4
+- Mapbox GL JS
+
+## Running locally
+
+1. Get a free Mapbox token at [mapbox.com](https://mapbox.com)
+
+2. Copy the example env file and add your token:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local
+# Edit .env.local and replace the placeholder with your token
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Install and run:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy to Vercel and set `NEXT_PUBLIC_MAPBOX_TOKEN` in the project's environment variables.
